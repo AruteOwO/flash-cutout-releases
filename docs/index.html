@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flash Cutout</title>
+<meta name="description" content="Free Windows app that turns tattoo flash sheets into transparent PNGs, keeping soft shading.">
+<meta property="og:title" content="Flash Cutout">
+<meta property="og:description" content="Turn tattoo flash sheets into transparent PNGs. Free for Windows.">
+<meta property="og:image" content="https://aruteowo.github.io/flash-cutout-releases/screenshot.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root {
+    --bg: #17161A; --panel: #1D1B21; --raised: #26232B; --border: #2E2B33; --border-strong: #3A3640;
+    --text: #EDE9F0; --text2: #C9C3CF; --muted: #A39DAA; --pink: #F0A6C4; --pink-deep: #C9789C; --on-pink: #2A1520;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  a { color: var(--pink); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 64px 0 36px; text-align: center; }
+  header img.icon { width: 88px; height: 88px; }
+  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.1; margin: 18px 0 10px; letter-spacing: -0.5px; }
+  .tag { color: var(--text2); font-size: clamp(17px, 2.4vw, 20px); margin: 0 auto 28px; max-width: 620px; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--pink); color: var(--on-pink);
+    font-weight: 600; font-size: 17px; text-decoration: none; padding: 14px 26px; border-radius: 12px;
+    transition: background .15s, transform .15s; }
+  .cta:hover { background: #F4BAD1; transform: translateY(-1px); }
+  .cta svg { width: 20px; height: 20px; }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  .meta a { color: var(--muted); }
+  .shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-strong);
+    box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  section { padding: 56px 0 8px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin: 0 0 18px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .card .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); margin-right: 8px; vertical-align: 2px; }
+  ol { margin: 0; padding-left: 22px; color: var(--text2); }
+  ol li { margin: 6px 0; }
+  .note { color: var(--muted); font-size: 14.5px; margin-top: 14px; }
+  footer { border-top: 1px solid var(--border); margin-top: 64px; padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <img class="icon" src="icon.png" alt="">
+  <h1>Flash Cutout</h1>
+  <p class="tag">Turns tattoo flash sheets into transparent PNGs. The background disappears, soft shading stays.</p>
+  <a class="cta" id="download" href="https://github.com/AruteOwO/flash-cutout-releases/releases/latest/download/Flash-Cutout.exe">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+    Download for Windows
+  </a>
+  <div class="meta"><span id="version">Free</span> · Windows 10 and 11, 64-bit · <a href="https://github.com/AruteOwO/flash-cutout-releases/releases">All releases</a></div>
+</header>
+
+<main class="wrap">
+  <img class="shot" src="screenshot.png" width="1283" height="829" alt="Flash Cutout with a flash sheet shown before and after, split down the middle">
+
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3><span class="dot"></span>Any background</h3><p>White, cream, pink, gradients, dots, lace or paper grain. Auto-detect picks the right method.</p></div>
+      <div class="card"><h3><span class="dot"></span>Keeps soft shading</h3><p>Pale color stays as see-through tint, so designs look right on every skin tone.</p></div>
+      <div class="card"><h3><span class="dot"></span>AI cutout</h3><p>For photos, scans and busy sheets. Runs on your GPU when it can, the CPU when it can't.</p></div>
+      <div class="card"><h3><span class="dot"></span>Cleanup and fixes</h3><p>Removes specks and smudges, erase box for titles and numbers, bring back for lost art.</p></div>
+      <div class="card"><h3><span class="dot"></span>Split a sheet</h3><p>One PNG per design, trimmed, numbered, optionally upscaled 2× or 4×, at 300 DPI.</p></div>
+      <div class="card"><h3><span class="dot"></span>Stencils and stickers</h3><p>Stencil mode, black and white, line darkening and color, white sticker outline.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Get started</h2>
+    <ol>
+      <li>Download <b>Flash-Cutout.exe</b> and put it in its own folder.</li>
+      <li>Run it. If Windows SmartScreen warns about an unrecognized app, click <b>More info → Run anyway</b>.</li>
+      <li>Drop your flash sheets in, pick a preset, and click <b>Export PNG</b>.</li>
+    </ol>
+    <p class="note">The app updates itself: when a new version is out, a banner offers to install it.
+      It works offline, and nothing you open ever leaves your computer.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AruteOwO. Free to use. All rights reserved.</span>
+    <span><a href="https://github.com/AruteOwO/flash-cutout-releases/issues">Report a problem</a> · <a href="https://github.com/AruteOwO/flash-cutout-releases/blob/main/THIRD_PARTY_NOTICES.md">Third-party licenses</a></span>
+  </div>
+</footer>
+
+<script>
+  // Show the latest version and size; the download link works without this.
+  fetch("https://api.github.com/repos/AruteOwO/flash-cutout-releases/releases/latest")
+    .then(r => r.ok ? r.json() : null)
+    .then(rel => {
+      if (!rel) return;
+      const exe = (rel.assets || []).find(a => /\.exe$/i.test(a.name));
+      const v = String(rel.tag_name || "").replace(/^v/i, "");
+      let text = "Version " + v;
+      if (exe) {
+        text += " · " + (exe.size / 1048576).toFixed(1) + " MB";
+        document.getElementById("download").href = exe.browser_download_url;
+      }
+      document.getElementById("version").textContent = text;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
